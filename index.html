@@ -205,7 +205,7 @@ function saveFact(v, approve) {
     document.getElementById('fsend').disabled = false;
     if (r && r.ok) {
       fact.fact_status = r.fact_status; fact.approved_at = (P.facts[r.video_id] || {}).approved_at || ''; P.facts[r.video_id] = fact;
-      M.textContent = 'Saved as ' + r.video_id + (P.role === 'owner' ? '.' : '.');
+      M.textContent = 'Saved as ' + r.video_id + '. Open for scoring.';
       if (approve) {
         M.textContent = 'Opening...';
         google.script.run.withSuccessHandler(function (a) {
